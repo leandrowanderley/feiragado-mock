@@ -25,8 +25,12 @@ Usuários de teste (data/usuarios.json), todos com a senha senha-ficticia-123:
 | dono@exemplo.invalid | usuario | true |
 | pecuarista@exemplo.invalid | usuario | false |
 
+## Limite de tentativas (429)
+Igual ao back, em 15 minutos: 5 falhas por IP e e-mail no login (401) e no cadastro (409); por IP, 20 falhas no login e 10 tentativas de cadastro (contam as que criam conta). Reiniciar o mock zera.
+
+O smoke gasta os tetos por IP: rode com o mock recém-iniciado.
+
 ## Diferenças para o back
 - A home é a v1 do M1: com feiras em data/feiras.json (hoje vazio) só o componente vazio sai; as prateleiras ainda não são montadas (FG-050).
 - Senhas das fixtures em texto puro e sessões em memória.
 - Cookie sem Secure, porque o mock só roda local.
-- Limite de tentativas (429): 5 falhas em 15 minutos por IP e e-mail, no login (401) e no cadastro (409).

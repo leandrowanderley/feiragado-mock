@@ -1,13 +1,22 @@
 import { apagarUsuario, criarUsuario, usuarioPorEmail, usuarioPublico } from '../dados.js'
 import { erros } from '../erros.js'
-import { conferirLimite, limparFalhas, registrarFalha } from '../limite.js'
+import {
+  MAXIMO_CADASTRO_IP,
+  MAXIMO_LOGIN_IP,
+  conferirLimite,
+  limparFalhas,
+  registrarFalha
+} from '../limite.js'
 import { abrirSessao, exigirUsuario, fecharSessao, fecharSessoesDoUsuario } from '../sessao.js'
 import { validarCadastro, validarLogin } from '../validacao.js'
 
 function cadastrar(req, res) {
   const dados = validarCadastro(req.body)
-  const chave = `cadastro ${req.ip} ${dados.email}`
+  const chaveIp = `cadastro ${req.ip}`
+  const chave = `${chaveIp} ${dados.email}`
+  conferirLimite(chaveIp, MAXIMO_CADASTRO_IP)
   conferirLimite(chave)
+  registrarFalha(chaveIp)
   if (usuarioPorEmail(dados.email)) {
     registrarFalha(chave)
     throw erros.emailEmUso()
@@ -19,10 +28,13 @@ function cadastrar(req, res) {
 
 function entrar(req, res) {
   const { email, senha } = validarLogin(req.body)
-  const chave = `login ${req.ip} ${email}`
+  const chaveIp = `login ${req.ip}`
+  const chave = `${chaveIp} ${email}`
+  conferirLimite(chaveIp, MAXIMO_LOGIN_IP)
   conferirLimite(chave)
   const usuario = usuarioPorEmail(email)
   if (!usuario || usuario.senha !== senha) {
+    registrarFalha(chaveIp)
     registrarFalha(chave)
     throw erros.credenciaisInvalidas()
   }
