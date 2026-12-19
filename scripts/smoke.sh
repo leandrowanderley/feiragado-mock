@@ -66,6 +66,21 @@ for _ in 1 2 3 4; do
 done
 pedir 429 POST /login "$(credencial "$novo" $senha)"
 conferir "c.erro.codigo === 'muitas_tentativas'"
+pedir 400 POST /cadastro "{\"nome\":\"   \",\"email\":\"espacos-$novo\",\"senha\":\"$senha\"}"
+conferir "c.erro.codigo === 'dados_invalidos'"
+# Tetos por IP: somam com as falhas e cadastros acima.
+pedir 201 POST /cadastro "{\"nome\":\"  Smoke (fictício)  \",\"email\":\"ip1-$novo\",\"senha\":\"$senha\"}"
+conferir "c.nome === 'Smoke (fictício)'"
+for i in 2 3 4; do
+  pedir 201 POST /cadastro "$(cadastro "ip$i-$novo" $senha)"
+done
+pedir 429 POST /cadastro "$(cadastro "ip5-$novo" $senha)"
+conferir "c.erro.codigo === 'muitas_tentativas'"
+for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do
+  pedir 401 POST /login "$(credencial "ip$i-x-$novo" $senha)"
+done
+pedir 429 POST /login "$(credencial "ip16-x-$novo" $senha)"
+conferir "c.erro.codigo === 'muitas_tentativas'"
 pedir 404 GET /nao-existe
 conferir "c.erro.codigo === 'rota_nao_encontrada'"
 

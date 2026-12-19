@@ -2,8 +2,9 @@ import { erros } from './erros.js'
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-function texto(corpo, campo, rotulo, { min = 0, max }) {
-  const valor = corpo?.[campo]
+function texto(corpo, campo, rotulo, { min = 0, max, aparar = false }) {
+  let valor = corpo?.[campo]
+  if (aparar && typeof valor === 'string') valor = valor.trim()
   if (typeof valor !== 'string') throw erros.dadosInvalidos(`Informe ${rotulo}.`)
   const tamanho = [...valor].length
   if (tamanho < min) {
@@ -22,7 +23,7 @@ function email(corpo) {
 }
 
 export const validarCadastro = (corpo) => ({
-  nome: texto(corpo, 'nome', 'o nome', { min: 1, max: 120 }),
+  nome: texto(corpo, 'nome', 'o nome', { min: 1, max: 120, aparar: true }),
   email: email(corpo),
   senha: texto(corpo, 'senha', 'a senha', { min: 8, max: 128 })
 })
