@@ -31,3 +31,10 @@ export const validarLogin = (corpo) => ({
   email: email(corpo),
   senha: texto(corpo, 'senha', 'a senha', { max: 128 })
 })
+
+export function lerInteiro(valor, campo, { padrao, min, max = Number.MAX_SAFE_INTEGER }) {
+  if (valor === undefined) return padrao
+  const numero = typeof valor === 'string' && /^\d+$/.test(valor) ? Number(valor) : NaN
+  if (!(numero >= min && numero <= max)) throw erros.dadosInvalidos(`O campo ${campo} é inválido.`)
+  return numero
+}

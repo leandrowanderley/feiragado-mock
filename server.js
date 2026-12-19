@@ -26,7 +26,7 @@ app.use((erro, req, res, next) => {
   res.status(resposta.status).json({ erro: { codigo: resposta.codigo, mensagem: resposta.message } })
 })
 
-app.listen(porta, (erro) => {
+app.listen(porta, '127.0.0.1', (erro) => {
   if (erro) throw erro
   console.log(`Mock do Feira Gado em http://localhost:${porta}/api/v1`)
 })
