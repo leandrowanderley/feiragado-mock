@@ -2,10 +2,7 @@ import { readFileSync } from 'node:fs'
 import { parse } from 'yaml'
 import { rotas } from '../src/rotas/index.js'
 
-const pendentes = new Map([
-  ['GET /tipos-animal', 'FG-018'],
-  ['GET /telas/{}', 'FG-018']
-])
+const pendentes = new Map()
 
 const caminhoContrato = process.env.CONTRATO
   ?? new URL('../../feiragado-back/api/openapi.yaml', import.meta.url)
