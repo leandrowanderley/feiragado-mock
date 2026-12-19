@@ -1,0 +1,26 @@
+[
+  {
+    "id": "00000000-0000-4000-8000-000000000011",
+    "nome": "Admin Exemplo (fictício)",
+    "email": "admin@exemplo.invalid",
+    "senha": "senha-ficticia-123",
+    "papel": "admin",
+    "donoDeFeira": false
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000012",
+    "nome": "Dono de Feira Exemplo (fictício)",
+    "email": "dono@exemplo.invalid",
+    "senha": "senha-ficticia-123",
+    "papel": "usuario",
+    "donoDeFeira": true
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000013",
+    "nome": "Pecuarista Exemplo (fictício)",
+    "email": "pecuarista@exemplo.invalid",
+    "senha": "senha-ficticia-123",
+    "papel": "usuario",
+    "donoDeFeira": false
+  }
+]
