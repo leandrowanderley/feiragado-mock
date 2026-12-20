@@ -6,7 +6,6 @@ const ler = (nome) => JSON.parse(readFileSync(new URL(`../data/${nome}.json`, im
 const usuarios = new Map(ler('usuarios').map((u) => [u.id, u]))
 
 export const tiposAnimal = ler('tiposAnimal')
-export const feiras = ler('feiras')
 
 export const usuarioPorId = (id) => usuarios.get(id)
 
