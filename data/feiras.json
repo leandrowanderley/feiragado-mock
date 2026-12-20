@@ -1,1 +1,53 @@
-[]
+[
+  {
+    "id": "00000000-0000-4000-8000-000000000101",
+    "donoId": "00000000-0000-4000-8000-000000000012",
+    "slug": "feira-do-agreste-ficticia",
+    "status": "ativa",
+    "capaArquivo": "feira-agreste.jpg",
+    "gerentes": [],
+    "datasCalendario": [],
+    "dados": {
+      "nome": "Feira do Agreste (fictícia)",
+      "cidadeId": 2700300,
+      "endereco": "Parque de Exposições Fictício, s/n",
+      "horarioAbertura": "06:00",
+      "descricao": "Feira fictícia para testes.",
+      "latitude": null,
+      "longitude": null,
+      "comoChegar": null,
+      "estrutura": null,
+      "regrasTaxas": null,
+      "documentosExigidos": null,
+      "diaSemana": 1
+    }
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000102",
+    "donoId": "00000000-0000-4000-8000-000000000012",
+    "slug": "feira-do-sertao-ficticia",
+    "status": "ativa",
+    "capaArquivo": "feira-sertao.jpg",
+    "gerentes": [
+      {
+        "usuarioId": "00000000-0000-4000-8000-000000000013",
+        "permissoes": { "editarFeira": false, "datas": true, "convidar": true, "remover": true, "verLotes": true, "bloquearLotes": true }
+      }
+    ],
+    "datasCalendario": [7, 21, 35, 49],
+    "dados": {
+      "nome": "Feira do Sertão (fictícia)",
+      "cidadeId": 2708006,
+      "endereco": "Curral Fictício, km 0",
+      "horarioAbertura": "07:00",
+      "descricao": "Feira fictícia para testes.",
+      "latitude": null,
+      "longitude": null,
+      "comoChegar": null,
+      "estrutura": null,
+      "regrasTaxas": null,
+      "documentosExigidos": null,
+      "diaSemana": null
+    }
+  }
+]
