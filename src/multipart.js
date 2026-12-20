@@ -12,7 +12,7 @@ export function lerPartes(req) {
     if (proximo === -1) break
     const parte = corpo.subarray(inicio + delimitador.length + 2, proximo - 2)
     const fim = parte.indexOf('\r\n\r\n')
-    const nome = fim === -1 ? undefined : /name="([^"]+)"/.exec(parte.subarray(0, fim).toString('utf8'))?.[1]
+    const nome = fim === -1 ? undefined : /\bname="([^"]+)"/.exec(parte.subarray(0, fim).toString('utf8'))?.[1]
     if (nome) partes[nome] = { conteudo: parte.subarray(fim + 4) }
     inicio = proximo
   }
